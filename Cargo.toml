@@ -1,0 +1,16 @@
+[package]
+name = "linux-x-launcher"
+version = "0.1.0"
+edition = "2024"
+description = "LXL (Linux X Launcher) — Un gestor CLI para ejecutar juegos de Windows en Linux usando Wine/Proton."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+inquire = "0.9.1"
+colored = "3.0.0"
+dirs = "6.0.0"
+open = "5.3.2"
+rfd = "0.15.4"
+indicatif = "0.18.1"
+display-info = "0.5.7"
