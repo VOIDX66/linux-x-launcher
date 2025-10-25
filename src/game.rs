@@ -7,6 +7,7 @@ pub struct Game {
     pub name: String,
     pub prefix_path: String,
     pub executable_path: String,
+    pub runner: String, // <-- CAMPO AÑADIDO
     pub description: Option<String>,
     pub tags: Option<Vec<String>>,
 }
@@ -17,6 +18,7 @@ impl Game {
         name: String,
         prefix_path: String,
         executable_path: String,
+        runner: String, // <-- ESTA ES LA FIRMA CORRECTA (6 argumentos)
         description: Option<String>,
         tags: Option<Vec<String>>,
     ) -> Self {
@@ -24,6 +26,7 @@ impl Game {
             name,
             prefix_path,
             executable_path,
+            runner, // <-- ESTA ES LA FIRMA CORRECTA
             description,
             tags,
         }
@@ -42,8 +45,8 @@ impl Game {
             .unwrap_or_else(|| "sin descripción".to_string());
 
         format!(
-            "\n🎮 {}\n📦 Prefix: {}\n▶️ Ejecutable: {}\n📝 Descripción: {}\n🏷️ Etiquetas: {}\n",
-            self.name, self.prefix_path, self.executable_path, desc, tags
+            "\n🎮 {}\n⚙️ Runner: {}\n📦 Prefix: {}\n▶️ Ejecutable: {}\n📝 Descripción: {}\n🏷️ Etiquetas: {}\n",
+            self.name, self.runner, self.prefix_path, self.executable_path, desc, tags
         )
     }
 
@@ -59,6 +62,10 @@ impl Game {
 
         if self.executable_path.trim().is_empty() {
             return Err("El path del ejecutable no puede estar vacío.".into());
+        }
+
+        if self.runner.trim().is_empty() {
+            return Err("El runner no puede estar vacío (debe ser 'system' o un nombre de Proton).".into());
         }
 
         Ok(())
